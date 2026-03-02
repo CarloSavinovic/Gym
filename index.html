@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Scheda">
+<title>Scheda Palestra</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #0a0a0a;
+    --surface: #141414;
+    --surface2: #1c1c1c;
+    --border: #2a2a2a;
+    --accent: #e8ff47;
+    --accent2: #ff6b35;
+    --text: #f0f0f0;
+    --muted: #666;
+    --done: #2a3a1a;
+    --done-border: #5a8a2a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+
+  .date-badge {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    flex-shrink: 0;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .tab.active {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+  }
+
+  .tab.abs-tab {
+    border-color: #ff6b35;
+    color: #ff6b35;
+  }
+  .tab.abs-tab.active {
+    background: var(--accent2);
+    color: #000;
+    border-color: var(--accent2);
+  }
+
+  /* CONTENT */
+  .content { padding: 16px 16px 0; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    line-height: 1;
+  }
+
+  .section-sub {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  /* EXERCISE CARD */
+  .exercise-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .exercise-card.completed {
+    background: var(--done);
+    border-color: var(--done-border);
+  }
+
+  .exercise-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .ex-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--accent);
+    min-width: 28px;
+    line-height: 1;
+  }
+
+  .ex-info { flex: 1; }
+
+  .ex-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+    margin-bottom: 3px;
+  }
+
+  .ex-scheme {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .ex-toggle {
+    font-size: 18px;
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+
+  .ex-toggle.open { transform: rotate(180deg); }
+
+  /* SETS PANEL */
+  .sets-panel {
+    display: none;
+    padding: 0 14px 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  .sets-panel.open { display: block; }
+
+  .sets-panel-inner { padding-top: 12px; }
+
+  .set-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .set-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--muted);
+    min-width: 42px;
+    letter-spacing: 1px;
+  }
+
+  .set-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .set-input {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 18px;
+    text-align: center;
+    padding: 8px 6px;
+    width: 72px;
+    -webkit-appearance: none;
+    outline: none;
+  }
+
+  .set-input:focus {
+    border-color: var(--accent);
+  }
+
+  .set-unit {
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 20px;
+  }
+
+  .set-done-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.15s;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .set-done-btn.done {
+    background: var(--done-border);
+    border-color: var(--done-border);
+    color: #fff;
+  }
+
+  .rep-target {
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 28px;
+  }
+
+  /* NOTES */
+  .ex-notes {
+    font-size: 12px;
+    color: #888;
+    background: var(--surface2);
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-top: 8px;
+    line-height: 1.5;
+    border-left: 2px solid var(--accent);
+  }
+
+  /* ABS */
+  .abs-card {
+    background: var(--surface);
+    border: 1px solid #ff6b3533;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+
+  .abs-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    color: var(--accent2);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .abs-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .abs-row:last-child { border-bottom: none; }
+
+  .abs-ex-name {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .abs-reps {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--accent2);
+  }
+
+  .abs-counter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .round-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 10px 16px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    flex: 1;
+    text-align: center;
+  }
+
+  .round-btn.primary {
+    background: var(--accent2);
+    color: #000;
+    border-color: var(--accent2);
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap {
+    background: var(--surface2);
+    border-radius: 4px;
+    height: 4px;
+    margin: 12px 0 0;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px;
+    transition: width 0.3s;
+  }
+
+  /* HIDDEN */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* SAVE BANNER */
+  .save-banner {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--accent);
+    color: #000;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 2px;
+    padding: 10px 24px;
+    border-radius: 100px;
+    transition: transform 0.3s;
+    z-index: 200;
+    white-space: nowrap;
+  }
+
+  .save-banner.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo">💪 My Scheda</div>
+    <div class="date-badge" id="dateLabel"></div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('A')">A — Petto/Bic</button>
+    <button class="tab" onclick="switchTab('B')">B — Spalle/Gambe</button>
+    <button class="tab" onclick="switchTab('C')">C — Dorso/Tri</button>
+    <button class="tab abs-tab" onclick="switchTab('ABS')">ABS</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- TAB A -->
+<div class="tab-content active" id="tab-A">
+  <div class="section-label" style="color: var(--accent)">Petto</div>
+  <div class="section-sub">+ Bicipiti</div>
+
+  <div id="exercises-A"></div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progress-A" style="width:0%"></div>
+  </div>
+</div>
+
+<!-- TAB B -->
+<div class="tab-content" id="tab-B">
+  <div class="section-label" style="color: #a78bfa">Spalle</div>
+  <div class="section-sub">+ Gambe</div>
+  <div id="exercises-B"></div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progress-B" style="width:0%; background: #a78bfa"></div>
+  </div>
+</div>
+
+<!-- TAB C -->
+<div class="tab-content" id="tab-C">
+  <div class="section-label" style="color: #38bdf8">Dorsali</div>
+  <div class="section-sub">+ Tricipiti + Polpacci</div>
+  <div id="exercises-C"></div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progress-C" style="width:0%; background: #38bdf8"></div>
+  </div>
+</div>
+
+<!-- TAB ABS -->
+<div class="tab-content" id="tab-ABS">
+  <div class="section-label" style="color: var(--accent2)">Addominali</div>
+  <div class="section-sub">Tri-set × 3 round</div>
+
+  <div class="abs-card">
+    <div class="abs-title">🔥 Tri-Set</div>
+    <div class="abs-row">
+      <span class="abs-ex-name">Crunch Machine</span>
+      <span class="abs-reps">× 15</span>
+    </div>
+    <div class="abs-row">
+      <span class="abs-ex-name">Leg Raise (panca)</span>
+      <span class="abs-reps">× 20</span>
+    </div>
+    <div class="abs-row">
+      <span class="abs-ex-name">Sit Up</span>
+      <span class="abs-reps">× 1 min</span>
+    </div>
+
+    <div class="abs-counter" style="margin-top:16px; align-items:center; justify-content:space-between">
+      <button class="round-btn" onclick="absRound(-1)" style="flex:0 0 44px; padding:10px 0">−</button>
+      <div style="text-align:center">
+        <div id="absRoundNum" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:48px;color:var(--accent2);line-height:1">0</div>
+        <div style="font-size:12px;color:var(--muted);letter-spacing:2px">/ 3 ROUND</div>
+      </div>
+      <button class="round-btn primary" onclick="absRound(1)" style="flex:0 0 44px; padding:10px 0">＋</button>
+    </div>
+    <button class="round-btn" style="margin-top:10px;width:100%" onclick="resetAbs()">Reset</button>
+  </div>
+</div>
+
+</div><!-- end content -->
+
+<div class="save-banner" id="saveBanner">✓ SALVATO</div>
+
+<script>
+const SCHEMA = {
+  A: [
+    { name: "Distensioni MPW panca inclinata", sets: 4, reps: [12,10,8,6], note: "Manubri, panca inclinata" },
+    { name: "Distensioni bilanciere panca piana", sets: 4, reps: [10,8,6,4] },
+    { name: "Chest press presa neutra + Pullover 1 manubrio", sets: 4, reps: ["8+12","8+12","8+12","8+12"], note: "Superset: chest press + pullover" },
+    { name: "Croci ai cavi panca 45°", sets: 3, reps: [10,10,8] },
+    { name: "Curl alternato panca 45°", sets: 4, reps: [10,8,8,6] },
+    { name: "Curl bilanciere EZ panca Scott", sets: 4, reps: [8,8,8,8] },
+  ],
+  B: [
+    { name: "Delt machine singola", sets: 3, reps: [15,12,10] },
+    { name: "Alzate laterali in piedi", sets: 4, reps: [10,8,6,6] },
+    { name: "Alzate 90° pnc curva + Shoulder press presa neutra", sets: 4, reps: ["12+10","8+8","8+8","6+6"], note: "Superset" },
+    { name: "Arnold press seduto", sets: 4, reps: [8,8,8,8] },
+    { name: "Leg extension", sets: 4, reps: [15,12,10,8] },
+    { name: "Pendulum squat", sets: 4, reps: [12,10,8,6] },
+    { name: "Leg curl + Affondi in camminata", sets: 4, reps: ["12","12","12","12"], note: "Superset" },
+  ],
+  C: [
+    { name: "Lat pulldown (lento)", sets: 4, reps: [20,20,20,20] },
+    { name: "Low row", sets: 4, reps: [10,8,8,6] },
+    { name: "Rematore bilanciere p. inversa + Pulley triangolo", sets: 4, reps: ["10/8+8","10/8+8","10/8+8","10/8+8"], note: "Superset" },
+    { name: "Rematore 2 manubri pnc curva", sets: 3, reps: [8,8,8] },
+    { name: "Push down presa inversa 1 maniglia", sets: 4, reps: [15,12,10,8] },
+    { name: "French press bilanciere dritto pnc 45°", sets: 4, reps: [10,10,8,6] },
+    { name: "Calf machine in piedi", sets: 5, reps: [12,12,12,12,12] },
+  ]
+};
+
+// Load weights from localStorage
+function loadWeights(day, exIdx, setIdx) {
+  try {
+    const k = `w_${day}_${exIdx}_${setIdx}`;
+    return localStorage.getItem(k) || '';
+  } catch(e) { return ''; }
+}
+function saveWeight(day, exIdx, setIdx, val) {
+  try {
+    localStorage.setItem(`w_${day}_${exIdx}_${setIdx}`, val);
+    showSaved();
+  } catch(e) {}
+}
+function loadDone(day, exIdx, setIdx) {
+  try { return localStorage.getItem(`d_${day}_${exIdx}_${setIdx}`) === '1'; } catch(e) { return false; }
+}
+function saveDone(day, exIdx, setIdx, val) {
+  try { localStorage.setItem(`d_${day}_${exIdx}_${setIdx}`, val ? '1' : '0'); } catch(e) {}
+}
+
+let saveTimer;
+function showSaved() {
+  const b = document.getElementById('saveBanner');
+  b.classList.add('show');
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => b.classList.remove('show'), 1500);
+}
+
+function buildExercises(day) {
+  const container = document.getElementById(`exercises-${day}`);
+  if (!container) return;
+  container.innerHTML = '';
+
+  SCHEMA[day].forEach((ex, exIdx) => {
+    const card = document.createElement('div');
+    card.className = 'exercise-card';
+    card.id = `card-${day}-${exIdx}`;
+
+    const header = document.createElement('div');
+    header.className = 'exercise-header';
+    header.innerHTML = `
+      <div class="ex-num">${exIdx+1}</div>
+      <div class="ex-info">
+        <div class="ex-name">${ex.name}</div>
+        <div class="ex-scheme">${ex.sets} serie · Rep: ${ex.reps.join(' / ')}</div>
+      </div>
+      <div class="ex-toggle" id="tog-${day}-${exIdx}">▾</div>
+    `;
+    header.onclick = () => togglePanel(day, exIdx);
+
+    const panel = document.createElement('div');
+    panel.className = 'sets-panel';
+    panel.id = `panel-${day}-${exIdx}`;
+
+    const inner = document.createElement('div');
+    inner.className = 'sets-panel-inner';
+
+    for (let s = 0; s < ex.sets; s++) {
+      const row = document.createElement('div');
+      row.className = 'set-row';
+      const isDone = loadDone(day, exIdx, s);
+      const w = loadWeights(day, exIdx, s);
+
+      row.innerHTML = `
+        <div class="set-label">SET ${s+1}</div>
+        <div class="set-input-wrap">
+          <input class="set-input" type="number" inputmode="decimal" placeholder="—" value="${w}"
+            onchange="saveWeight('${day}',${exIdx},${s},this.value)"
+            oninput="saveWeight('${day}',${exIdx},${s},this.value)">
+          <span class="set-unit">kg</span>
+        </div>
+        <span class="rep-target">${ex.reps[s] || ex.reps[0]} rep</span>
+        <button class="set-done-btn ${isDone?'done':''}" id="btn-${day}-${exIdx}-${s}" onclick="toggleDone('${day}',${exIdx},${s})">
+          ${isDone ? '✓' : '○'}
+        </button>
+      `;
+      inner.appendChild(row);
+    }
+
+    if (ex.note) {
+      const note = document.createElement('div');
+      note.className = 'ex-notes';
+      note.textContent = '📌 ' + ex.note;
+      inner.appendChild(note);
+    }
+
+    panel.appendChild(inner);
+    card.appendChild(header);
+    card.appendChild(panel);
+    container.appendChild(card);
+
+    updateCardDone(day, exIdx);
+  });
+}
+
+function togglePanel(day, exIdx) {
+  const panel = document.getElementById(`panel-${day}-${exIdx}`);
+  const tog = document.getElementById(`tog-${day}-${exIdx}`);
+  const open = panel.classList.toggle('open');
+  tog.classList.toggle('open', open);
+}
+
+function toggleDone(day, exIdx, setIdx) {
+  const btn = document.getElementById(`btn-${day}-${exIdx}-${setIdx}`);
+  const isDone = !btn.classList.contains('done');
+  btn.classList.toggle('done', isDone);
+  btn.textContent = isDone ? '✓' : '○';
+  saveDone(day, exIdx, setIdx, isDone);
+  updateCardDone(day, exIdx);
+  updateProgress(day);
+}
+
+function updateCardDone(day, exIdx) {
+  const ex = SCHEMA[day][exIdx];
+  const card = document.getElementById(`card-${day}-${exIdx}`);
+  let allDone = true;
+  for (let s = 0; s < ex.sets; s++) {
+    if (!loadDone(day, exIdx, s)) { allDone = false; break; }
+  }
+  card.classList.toggle('completed', allDone);
+}
+
+function updateProgress(day) {
+  const exs = SCHEMA[day];
+  let total = 0, done = 0;
+  exs.forEach((ex, exIdx) => {
+    for (let s = 0; s < ex.sets; s++) {
+      total++;
+      if (loadDone(day, exIdx, s)) done++;
+    }
+  });
+  const pct = total ? Math.round(done/total*100) : 0;
+  const bar = document.getElementById(`progress-${day}`);
+  if (bar) bar.style.width = pct + '%';
+}
+
+function switchTab(day) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(`tab-${day}`).classList.add('active');
+  // find the button
+  document.querySelectorAll('.tab').forEach(t => {
+    if (t.getAttribute('onclick') === `switchTab('${day}')`) t.classList.add('active');
+  });
+}
+
+let absRounds = 0;
+function absRound(d) {
+  absRounds = Math.max(0, Math.min(3, absRounds + d));
+  document.getElementById('absRoundNum').textContent = absRounds;
+  try { localStorage.setItem('abs_rounds', absRounds); } catch(e){}
+}
+function resetAbs() {
+  absRounds = 0;
+  document.getElementById('absRoundNum').textContent = 0;
+  try { localStorage.removeItem('abs_rounds'); } catch(e){}
+}
+
+// Init
+document.getElementById('dateLabel').textContent = new Date().toLocaleDateString('it-IT', {weekday:'short', day:'numeric', month:'short'}).toUpperCase();
+
+['A','B','C'].forEach(day => {
+  buildExercises(day);
+  updateProgress(day);
+});
+
+try { absRounds = parseInt(localStorage.getItem('abs_rounds')) || 0; } catch(e){}
+document.getElementById('absRoundNum').textContent = absRounds;
+</script>
+</body>
+</html>
