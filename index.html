@@ -404,9 +404,9 @@
     <div class="date-badge" id="dateLabel"></div>
   </div>
   <div class="tabs">
-    <button class="tab active" onclick="switchTab('A')">A — Petto/Bic</button>
-    <button class="tab" onclick="switchTab('B')">B — Spalle/Gambe</button>
-    <button class="tab" onclick="switchTab('C')">C — Dorso/Tri</button>
+    <button class="tab active" onclick="switchTab('A')">A — Gambe/Polpacci</button>
+    <button class="tab" onclick="switchTab('B')">B — Petto/Spalle/Tri</button>
+    <button class="tab" onclick="switchTab('C')">C — Dorso/Bicipiti</button>
     <button class="tab abs-tab" onclick="switchTab('ABS')">ABS</button>
   </div>
 </div>
@@ -415,8 +415,8 @@
 
 <!-- TAB A -->
 <div class="tab-content active" id="tab-A">
-  <div class="section-label" style="color: var(--accent)">Petto</div>
-  <div class="section-sub">+ Bicipiti</div>
+  <div class="section-label" style="color: var(--accent)">Gambe</div>
+  <div class="section-sub">+ Polpacci</div>
 
   <div id="exercises-A"></div>
 
@@ -427,8 +427,8 @@
 
 <!-- TAB B -->
 <div class="tab-content" id="tab-B">
-  <div class="section-label" style="color: #a78bfa">Spalle</div>
-  <div class="section-sub">+ Gambe</div>
+  <div class="section-label" style="color: #a78bfa">Petto</div>
+  <div class="section-sub">+ Spalle + Tricipiti</div>
   <div id="exercises-B"></div>
   <div class="progress-bar-wrap">
     <div class="progress-bar-fill" id="progress-B" style="width:0%; background: #a78bfa"></div>
@@ -438,7 +438,7 @@
 <!-- TAB C -->
 <div class="tab-content" id="tab-C">
   <div class="section-label" style="color: #38bdf8">Dorsali</div>
-  <div class="section-sub">+ Tricipiti + Polpacci</div>
+  <div class="section-sub">+ Bicipiti</div>
   <div id="exercises-C"></div>
   <div class="progress-bar-wrap">
     <div class="progress-bar-fill" id="progress-C" style="width:0%; background: #38bdf8"></div>
@@ -448,20 +448,20 @@
 <!-- TAB ABS -->
 <div class="tab-content" id="tab-ABS">
   <div class="section-label" style="color: var(--accent2)">Addominali</div>
-  <div class="section-sub">Tri-set × 3 round</div>
+  <div class="section-sub">Tri-set × 4 round</div>
 
   <div class="abs-card">
     <div class="abs-title">🔥 Tri-Set</div>
     <div class="abs-row">
-      <span class="abs-ex-name">Crunch Machine</span>
+      <span class="abs-ex-name">Leg Raise alle parallele</span>
       <span class="abs-reps">× 15</span>
     </div>
     <div class="abs-row">
-      <span class="abs-ex-name">Leg Raise (panca)</span>
-      <span class="abs-reps">× 20</span>
+      <span class="abs-ex-name">Crunch Inverso su Sit Up</span>
+      <span class="abs-reps">× 15</span>
     </div>
     <div class="abs-row">
-      <span class="abs-ex-name">Sit Up</span>
+      <span class="abs-ex-name">Crunch Machine</span>
       <span class="abs-reps">× 15</span>
     </div>
 
@@ -469,7 +469,7 @@
       <button class="round-btn" onclick="absRound(-1)" style="flex:0 0 44px; padding:10px 0">−</button>
       <div style="text-align:center">
         <div id="absRoundNum" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:48px;color:var(--accent2);line-height:1">0</div>
-        <div style="font-size:12px;color:var(--muted);letter-spacing:2px">/ 3 ROUND</div>
+        <div style="font-size:12px;color:var(--muted);letter-spacing:2px">/ 4 ROUND</div>
       </div>
       <button class="round-btn primary" onclick="absRound(1)" style="flex:0 0 44px; padding:10px 0">＋</button>
     </div>
@@ -482,32 +482,36 @@
 <div class="save-banner" id="saveBanner">✓ SALVATO</div>
 
 <script>
+const ABS_TOTAL_ROUNDS = 4;
+
 const SCHEMA = {
   A: [
-    { name: "Distensioni MPW panca inclinata", sets: 4, reps: [12,10,8,6], note: "Manubri, panca inclinata" },
-    { name: "Distensioni bilanciere panca piana", sets: 4, reps: [10,8,6,4] },
-    { name: "Chest press presa neutra + Pullover 1 manubrio", sets: 4, reps: ["8+12","8+12","8+12","8+12"], note: "Superset: chest press + pullover" },
-    { name: "Croci ai cavi panca 45°", sets: 3, reps: [10,10,8] },
-    { name: "Curl alternato panca 45°", sets: 4, reps: [10,8,8,6] },
-    { name: "Curl bilanciere EZ panca Scott", sets: 4, reps: [8,8,8,8] },
+    { name: "Hack Press (HPX) con peso", sets: 4, reps: [12,12,12,12] },
+    { name: "Leg curl alternato", sets: 3, reps: [20,15,12] },
+    { name: "Standing leg curl", sets: 3, reps: [8,8,8], note: "No stop" },
+    { name: "V-Squat + Leg Extension", sets: 4, reps: ["12+12","10+10","10+10","8+8"], note: "Superset" },
+    { name: "Pressa 45°", sets: 4, reps: [10,8,8,6] },
+    { name: "Affondi Bulgari + Leg Extension", sets: 3, reps: ["12+8","12+8","12+6"], note: "Superset" },
+    { name: "Calf alla pressa", sets: 4, reps: [10,10,10,10] },
+    { name: "Calf seduto", sets: 3, reps: [20,15,10] },
   ],
   B: [
-    { name: "Delt machine singola", sets: 3, reps: [15,12,10] },
-    { name: "Alzate laterali in piedi", sets: 4, reps: [10,8,6,6] },
-    { name: "Alzate 90° pnc curva + Shoulder press presa neutra", sets: 4, reps: ["12+10","8+8","8+8","6+6"], note: "Superset" },
-    { name: "Arnold press seduto", sets: 4, reps: [8,8,8,8] },
-    { name: "Leg extension", sets: 4, reps: [15,12,10,8] },
-    { name: "Pendulum squat", sets: 4, reps: [12,10,8,6] },
-    { name: "Leg curl + Affondi in camminata", sets: 4, reps: ["12","12","12","12"], note: "Superset" },
+    { name: "Distensioni bilanciere panca piana", sets: 5, reps: [12,10,10,8,6] },
+    { name: "Chest fly incline", sets: 4, reps: [10,10,10,10] },
+    { name: "Dips alle parallele + Pec Fly", sets: 3, reps: ["12+12","12+12","12+12"], note: "Superset" },
+    { name: "Alzate laterali in piedi", sets: 5, reps: [12,10,10,10,8] },
+    { name: "Lento avanti al MPW panca 75°", sets: 4, reps: [10,8,8,6] },
+    { name: "Alzate laterali al cavo da dietro", sets: 3, reps: ["12","10","10"] },
+    { name: "Push press stretto alla macchina", sets: 4, reps: [12,10,8,8] },
+    { name: "Kick back 1 manubrio", sets: 4, reps: [15,12,10,8] },
   ],
   C: [
-    { name: "Lat pulldown (lento)", sets: 4, reps: [20,20,20,20] },
-    { name: "Low row", sets: 4, reps: [10,8,8,6] },
-    { name: "Rematore bilanciere p. inversa + Pulley triangolo", sets: 4, reps: ["10/8+8","10/8+8","10/8+8","10/8+8"], note: "Superset" },
-    { name: "Rematore 2 manubri pnc curva", sets: 3, reps: [8,8,8] },
-    { name: "Push down presa inversa 1 maniglia", sets: 4, reps: [15,12,10,8] },
-    { name: "French press bilanciere dritto pnc 45°", sets: 4, reps: [10,10,8,6] },
-    { name: "Calf machine in piedi", sets: 5, reps: [12,12,12,12,12] },
+    { name: "Pulldown con la corda", sets: 4, reps: [15,15,15,15] },
+    { name: "Rematore 1 manubrio", sets: 3, reps: [15,10,8] },
+    { name: "Lat machine avanti presa larga", sets: 4, reps: [10,10,10,10] },
+    { name: "Pulley barra dritta", sets: 3, reps: [12,10,8] },
+    { name: "Curl bilanciere dritto in piedi", sets: 4, reps: [12,10,8,6] },
+    { name: "Curl bilanciere EZ presa inversa", sets: 4, reps: ["10","10","8","8"] },
   ]
 };
 
@@ -659,7 +663,7 @@ function switchTab(day) {
 
 let absRounds = 0;
 function absRound(d) {
-  absRounds = Math.max(0, Math.min(3, absRounds + d));
+  absRounds = Math.max(0, Math.min(ABS_TOTAL_ROUNDS, absRounds + d));
   document.getElementById('absRoundNum').textContent = absRounds;
   try { localStorage.setItem('abs_rounds', absRounds); } catch(e){}
 }
